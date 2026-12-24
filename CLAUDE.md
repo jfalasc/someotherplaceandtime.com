@@ -4,7 +4,7 @@ GitHub Pages serves the folder `docs/` of this repository's branch `main`: **wha
 later**, at https://jfalasc.github.io/someotherplaceandtime.com/.
 
 ⚠ **This repository is public.** Anybody can read every file in it and every commit, for good. Keep out of it anything
-about a person, any path with somebody's name in it, the names of the campaigns' maps (the game calls them *Chapter 1* to
+about its author, any path with somebody's name in it, the names of the campaigns' maps (the game calls them *Chapter 1* to
 *Chapter 3*, and so does the site), and any note not meant for players.
 
 ## The pages are made, not written
