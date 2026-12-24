@@ -1,6 +1,6 @@
 # The front page's own words (WEBSITE.md, *Home*): what the game is, beside its trailer; the line under the game's name; the
-# button to *Coming from Majesty?*, in the author's words; the one that waits on an address (`STEAM_PAGE` in
-# tools/site_build.py); and what a screen reader says of the trailer and of the mark that plays it, which nobody sees.
+# button to *Coming from Majesty?*, in the author's words; Steam's under it, `soon` until the game has a page there
+# (`STEAM_PAGE` in tools/site_build.py) and `steam` from then on; and what a screen reader says of the trailer and of the mark that plays it, which nobody sees.
 # Every line here is shown to the author before it is kept (WS9). A figure is {{...}}, a thing of the game [[id]].
 
 ## opening
@@ -13,6 +13,7 @@ Your heroes are people first.{{on:hero.person@f8be62}} They make friends, hold g
 ## lines
 line: A fantasy strategy game where your heroes have minds of their own.{{on:hero.quests@0f09e4}}
 classic: For fans of the classic PC game Majesty
+soon: Coming soon to Steam
 steam: Wishlist on Steam
 trailer: The trailer
 play: Watch the trailer

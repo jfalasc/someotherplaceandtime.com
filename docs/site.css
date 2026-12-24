@@ -518,9 +518,10 @@ ul.lines li.pictured::before { display: none; }
   top: clamp(calc(100% - var(--high) * var(--z) * 1px), calc(var(--down) - var(--y) * var(--z) * 1px), 0px); }
 /* ⭐ The front page (2026-12-23, WEBSITE.md, *Home*): the trailer in the carved frame the game hangs its paintings in (--m
    times the frame's own pixels), as large as the window lets it be beside its words (--reel), and the words in a window of
-   the game's; both over a town at dusk, darkened behind them. */
+   the game's, near a third of a small window's width and a quarter of a big one's (--told); both over a town at dusk,
+   darkened behind them. */
 main:has(> .opens) { container-type: inline-size; }  /* 100cqw: what a scroll bar leaves of the window */
-.opens { --told: clamp(340px, 26vw, 760px); --gap: clamp(20px, 2.6vw, 84px); --m: 2; --reel: min(100cqw - var(--told) - var(--gap) * 3 - 8 * var(--m) * 2px, (100vh - 119px) * 16 / 9);
+.opens { --told: max(clamp(340px, 30vw, 400px), min(26vw, 760px)); --gap: clamp(20px, 2.6vw, 84px); --m: 2; --reel: min(100cqw - var(--told) - var(--gap) * 3 - 8 * var(--m) * 2px, (100vh - 50px - 2 * clamp(8px, 2vh, 24px) - 17 * var(--m) * 1px) * 16 / 9);
   position: relative; isolation: isolate; flex: 1 0 auto; display: grid; grid-template-columns: auto var(--told); place-content: center; align-items: center; gap: var(--gap); padding: clamp(8px, 2vh, 24px) var(--gap); overflow: clip; }
 .opens .shot { --down: 42%; z-index: -2; top: min(0px, max(calc(100% - var(--high) * var(--z) * 1px), calc(var(--down) - var(--y) * var(--z) * 1px))); }
 .opens::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 75% 75% at 50% 50%, rgb(0 0 0 / .66), rgb(0 0 0 / .3)); }
@@ -546,21 +547,44 @@ main:has(> .opens) { container-type: inline-size; }  /* 100cqw: what a scroll ba
 .button { padding: 10px 22px; font-size: 20px; color: var(--text); text-shadow: none; border: 2px solid color-mix(in srgb, var(--accent) 80%, black);
   background: color-mix(in srgb, var(--accent) 34%, black); }
 .button:hover, .button:focus-visible { text-decoration: none; background: color-mix(in srgb, var(--accent) 52%, black); }
-/* The way to *Coming from Majesty?*, across the window under the words: quieter than Steam's, which stands before it. */
-.button.classic { flex: 1 0 100%; display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 5px; padding: 8px 14px 9px; font-size: 1.06em; text-align: center; text-wrap: balance; color: color-mix(in srgb, var(--sigil_rim) 55%, white); border-color: color-mix(in srgb, var(--sigil_rim) 50%, black); background: rgb(0 0 0 / .3); }
+/* The two ways on from the front page, one shape, each across the window under the words, their icons one under the other: to
+   *Coming from Majesty?*, and to the game's page on Steam. Until there is one, Steam's is grey, with nothing to click and
+   nothing of a button's light. */
+.button:is(.classic, .steam, .soon) { flex: 1 0 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 8px 14px 9px; font-size: 1.06em; text-align: center; text-wrap: balance; }
+.button.soon { color: color-mix(in srgb, var(--text) 62%, transparent); border-color: color-mix(in srgb, var(--text) 20%, transparent); background: rgb(255 255 255 / .04); cursor: default; }
+.button .icon { width: 1.36em; height: 1.36em; }
+.button.soon .icon { opacity: .5; }
+.button.classic { margin-top: 5px; color: color-mix(in srgb, var(--sigil_rim) 55%, white); border-color: color-mix(in srgb, var(--sigil_rim) 50%, black); background: rgb(0 0 0 / .3); }
 .button.classic:hover, .button.classic:focus-visible { background: color-mix(in srgb, var(--sigil_rim) 26%, black); }
+/* A low window, as a laptop's: the same words nearer to one another, so that both ways on stay in it; and a lower one still
+   takes a little from the name too, and gives the words no less than 400 pixels across. */
+@media (max-height: 760px) and (min-width: 961px) {
+  .welcome { padding-block: 0 2px; line-height: 1.36; }
+  .welcome p { margin-bottom: 8px; }
+  .welcome p.line { margin-bottom: 9px; padding-bottom: 9px; }
+  .buttons { gap: 9px; }
+  .button:is(.classic, .steam, .soon) { padding-block: 6px 7px; }
+}
+@media (max-height: 700px) and (min-width: 961px) {
+  .opens { --told: max(400px, min(26vw, 760px)); padding-block: 8px; }
+  .welcome h1 { margin-bottom: 6px; font-size: 2em; }
+  .welcome p { margin-bottom: 6px; }
+  .welcome p.line { margin-bottom: 7px; padding-bottom: 7px; font-size: 1.15em; }
+}
 @media (min-width: 2440px), (min-height: 1100px) { .opens { --m: 3; } }
 @media (min-width: 3680px), (min-height: 1590px) { .opens { --m: 4; } }
 /* The town as large as it must be to reach the window's foot: its picture is 500 pixels high, and the bar 49. */
 @media (min-width: 2440px), (min-height: 1049px) { .opens .shot { --z: 3; } }
 @media (min-width: 3680px), (min-height: 1549px) { .opens .shot { --z: 4; } }
 @media (max-width: 960px) {
-  /* The words under the trailer, both across the window, and the page as tall as they are. */
-  .opens { --told: 100%; --reel: min(100cqw - var(--gap) * 2 - 8 * var(--m) * 2px, max(60vw, (100vh - 435px) * 16 / 9)); --m: 1.5; grid-template-columns: minmax(0, 1fr); }
+  /* The words under the trailer, both across the window, and the page as tall as they are; the trailer no larger than leaves
+     them in an upright window with it, where they take more lines the narrower it is. */
+  .opens { --told: 100%; --reel: min(100cqw - var(--gap) * 2 - 8 * var(--m) * 2px, max(60vw, (100vh - 755px + 20vw) * 16 / 9)); --m: 1.5; grid-template-columns: minmax(0, 1fr); }
   .reel { justify-self: center; }
 }
 @media (max-width: 720px) {
-  .opens { --gap: 10px; --m: 1; padding: 10px; }
+  /* A phone: the trailer from side to side, whatever that leaves of the words. */
+  .opens { --gap: 10px; --m: 1; --reel: calc(100cqw - var(--gap) * 2 - 8 * var(--m) * 2px); padding: 10px; }
   .welcome { font-size: 17px; }
   .play::before, .play::after { top: 30%; }
 }
