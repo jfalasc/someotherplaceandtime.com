@@ -33,5 +33,8 @@ Every name, number, tooltip and small picture on a page is the game's. To change
 4. Open `docs/index.html` in a browser and look at the page.
 5. Commit here and push `main`. A minute later, look at the page on the web.
 
+The button to Steam on the front page is grey, and leads nowhere, until the game has a page there. Its address is set in
+the game's folder: `STEAM_PAGE`, at the top of `tools/site_build.py`.
+
 After a change to the game, run `python tools/site_build.py --check` in the game's folder. It says whether the site still
 agrees with the game, and whether anything here is still to be built, committed or pushed.
