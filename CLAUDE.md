@@ -1,7 +1,10 @@
 # The website of Some Other Place & Time
 
 GitHub Pages serves the folder `docs/` of this repository's branch `main`: **what is pushed is on the web about a minute
-later**, at https://jfalasc.github.io/someotherplaceandtime.com/.
+later**, at https://www.someotherplaceandtime.com/.
+
+The name is held at Amazon (Route 53), where two records point it at GitHub. GitHub makes the https certificate and renews
+it. The build writes the name into `docs/CNAME`, which GitHub needs.
 
 ⚠ **This repository is public.** Anybody can read every file in it and every commit, for good. Keep out of it anything
 about its author, any path with somebody's name in it, the names of the campaigns' maps (the game calls them *Chapter 1* to
